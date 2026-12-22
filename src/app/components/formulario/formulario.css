@@ -1,0 +1,43 @@
+:host {
+    display: block;
+}
+
+.card {
+    background-color: #ffffff;
+}
+
+h2 {
+    color: #263248;
+}
+
+.form-label {
+    color: #344054;
+}
+
+.form-check-input {
+    cursor: pointer;
+}
+
+.form-check-label {
+    cursor: pointer;
+}
+
+.btn-primary {
+    font-weight: 600;
+    padding: 13px;
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(49, 94, 251, 0.2);
+}
+
+.btn-primary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.invalid-feedback {
+    font-size: 0.8rem;
+}

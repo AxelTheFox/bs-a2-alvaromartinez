@@ -1,0 +1,102 @@
+<div class="card border-0 shadow-sm rounded-4">
+    <div class="card-body p-4 p-md-5">
+        <div class="text-center mb-4">
+            <i class="bi bi-mortarboard-fill text-primary fs-1"></i>
+            <h2 class="fw-bold mt-2">Formulario de inscripción</h2>
+            <p class="text-secondary">Rellena tus datos para inscribirte en uno de nuestros cursos.</p>
+        </div>
+        <form [formGroup]="formulario" (ngSubmit)="enviarFormulario()"novalidate>
+            <!-- DATOS PERSONALES -->
+            <h5 class="fw-bold mb-3"><i class="bi bi-person me-2 text-primary"></i>Datos personales</h5>
+            <div class="row g-3">
+                <!-- NOMBRE -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Nombre *</label>
+                    <input type="text" class="form-control" formControlName="nombre" placeholder="Introduce tu nombre"
+                    [class.is-invalid]="campoInvalido('nombre')" [class.is-valid]="campoValido('nombre')">
+                    <div class="invalid-feedback">El nombre es obligatorio.</div>
+                </div>
+                <!-- APELLIDOS -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Apellidos *</label>
+                    <input type="text" class="form-control" formControlName="apellidos" placeholder="Introduce tus apellidos"
+                    [class.is-invalid]="campoInvalido('apellidos')" [class.is-valid]="campoValido('apellidos')">
+                    <div class="invalid-feedback">Los apellidos son obligatorios.</div>
+                </div>
+                <!-- DNI -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">DNI *</label>
+                    <input type="text" class="form-control" formControlName="dni" placeholder="12345678Z" maxlength="9"
+                    [class.is-invalid]="campoInvalido('dni')" [class.is-valid]="campoValido('dni')">
+                    <div class="invalid-feedback">Introduce un DNI válido con su letra correcta.</div>
+                </div>
+                <!-- CORREO -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Correo electrónico *</label>
+                    <input type="email" class="form-control" formControlName="correo" placeholder="ejemplo@correo.com"
+                    [class.is-invalid]="campoInvalido('correo')" [class.is-valid]="campoValido('correo')">
+                    <div class="invalid-feedback">Introduce un correo electrónico válido.</div>
+                </div>
+                <!-- TELEFONO -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Teléfono *</label>
+                    <input type="tel" class="form-control" formControlName="telefono" placeholder="600123456" maxlength="9"
+                    [class.is-invalid]="campoInvalido('telefono')" [class.is-valid]="campoValido('telefono')">
+                    <div class="invalid-feedback">El teléfono debe contener exactamente 9 dígitos.</div>
+                </div>
+                <!-- FECHA NACIMIENTO -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Fecha de nacimiento *</label>
+                    <input type="date" class="form-control" formControlName="fechaNacimiento"
+                    [class.is-invalid]="campoInvalido('fechaNacimiento')" [class.is-valid]="campoValido('fechaNacimiento')">
+                    <div class="invalid-feedback">Debes tener más de 16 años para inscribirte.</div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <!-- DATOS DEL CURSO -->
+            <h5 class="fw-bold mb-3"><i class="bi bi-book me-2 text-primary"></i>Información del curso</h5>
+            <!-- CURSO -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Selecciona un curso *</label>
+                <select class="form-select" formControlName="curso" [class.is-invalid]="campoInvalido('curso')" [class.is-valid]="campoValido('curso')">
+                    <option value="" disabled>Selecciona un curso</option>
+                    <option value="Desarrollo Web">Desarrollo Web</option>
+                    <option value="Angular">Angular</option>
+                    <option value="Diseño Gráfico">Diseño Gráfico</option>
+                    <option value="Marketing Digital">Marketing Digital</option>
+                    <option value="Ciberseguridad">Ciberseguridad</option>
+                </select>
+                <div class="invalid-feedback">Debes seleccionar un curso.</div>
+            </div>
+            <!-- MODALIDAD -->
+            <div class="mb-4">
+                <label class="form-label fw-semibold">Modalidad *</label>
+                <div class="d-flex flex-wrap gap-4">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" id="presencial" value="Presencial" formControlName="modalidad" [class.is-invalid]="campoInvalido('modalidad')">
+                        <label class="form-check-label" for="presencial">Presencial</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" id="online" value="Online" formControlName="modalidad" [class.is-invalid]="campoInvalido('modalidad')">
+                        <label class="form-check-label" for="online">Online</label>
+                    </div>
+                </div>
+                <div class="text-danger small mt-1"*ngIf="campoInvalido('modalidad')">Debes seleccionar una modalidad.</div>
+            </div>
+            <hr class="my-4">
+            <!-- CONDICIONES -->
+            <div class="mb-4">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="condiciones" formControlName="condiciones" [class.is-invalid]="campoInvalido('condiciones')">
+                        <label class="form-check-label" for="condiciones">Acepto las condiciones de inscripción y protección de datos *</label>
+                        <div class="text-danger small mt-1" *ngIf="campoInvalido('condiciones')">Debes aceptar las condiciones para continuar.</div>
+                </div>
+            </div>
+            <!-- BOTON ENVIAR -->
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-lg rounded-3" [disabled]="formulario.invalid"><i class="bi bi-send me-2"></i>Enviar inscripción</button>
+            </div>
+            <p class="text-secondary small text-center mt-3 mb-0">Los campos marcados con * son obligatorios.</p>
+        </form>
+    </div>
+</div>

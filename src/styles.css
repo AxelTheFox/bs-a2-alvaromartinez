@@ -34,7 +34,7 @@ body {
     padding: 11px 14px;
 }
 
-.form-control:focus, .form-select:focus {
+.form-control:focus,.form-select:focus {
     border-color: var(--color-primary);
     box-shadow: 0 0 0 0.2rem rgba(49, 94, 251, 0.15);
 }
