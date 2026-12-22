@@ -1,7 +1,82 @@
 <main class="container py-5">
+  <!-- CABECERA -->
+  <header class="text-center mb-5">
+    <div class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 rounded-circle mb-3" style="width: 70px; height: 70px;">
+      <i class="bi bi-mortarboard-fill text-primary fs-2"></i>
+    </div>
+    <h1 class="fw-bold">Inscripción a cursos</h1>
+    <p class="text-secondary">Encuentra tu próximo curso y continúa aprendiendo.</p>
+  </header>
+  <!-- ALERTA DE ÉXITO -->
+  <div class="alert alert-success alert-dismissible fade show" role="alert" *ngIf="mostrarAlerta">
+    <i class="bi bi-check-circle-fill me-2"></i>
+    <strong>¡Inscripción realizada correctamente!</strong>
+    Tus datos se han guardado correctamente.
+    <button type="button" class="btn-close" aria-label="Cerrar" (click)="mostrarAlerta = false"></button>
+  </div>
+  <!-- FORMULARIO -->
   <div class="row justify-content-center">
     <div class="col-12 col-lg-10">
-      <app-formulario></app-formulario>
+      <app-formulario (inscripcionCreada)="recibirInscripcion($event)"></app-formulario>
     </div>
   </div>
+  <!-- LISTADO -->
+  <section class="mt-5">
+    <app-listado [inscripciones]="inscripciones" (eliminar)="eliminarInscripcion($event)"></app-listado>
+  </section>
 </main>
+<!-- MODAL DE CONFIRMACIÓN -->
+<div class="modal fade" [class.show]="mostrarModal" [style.display]="mostrarModal ? 'block' : 'none'" tabindex="-1" role="dialog" aria-modal="true" *ngIf="mostrarModal">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow rounded-4">
+      <!-- CABECERA MODAL -->
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold"><i class="bi bi-clipboard-check text-primary me-2"></i>Resumen de inscripción</h5>
+        <button type="button" class="btn-close" aria-label="Cerrar" (click)="cerrarModal()"></button>
+      </div>
+      <!-- CONTENIDO -->
+      <div class="modal-body" *ngIf="inscripcionPendiente as datos">
+        <p class="text-secondary small">Comprueba que todos tus datos sean correctos antes de confirmar.</p>
+        <div class="resumen-item">
+          <span>Nombre completo</span>
+          <strong>{{ datos.nombre }} {{ datos.apellidos }}</strong>
+        </div>
+        <div class="resumen-item">
+          <span>DNI</span>
+          <strong>{{ datos.dni }}</strong>
+        </div>
+        <div class="resumen-item">
+          <span>Correo electrónico</span>
+          <strong>{{ datos.correo }}</strong>
+        </div>
+        <div class="resumen-item">
+          <span>Teléfono</span>
+          <strong>{{ datos.telefono }}</strong>
+        </div>
+        <div class="resumen-item">
+          <span>Fecha de nacimiento</span>
+          <strong>{{ datos.fechaNacimiento }}</strong>
+        </div>
+        <div class="resumen-item">
+          <span>Curso seleccionado</span>
+          <strong>{{ datos.curso }}</strong>
+        </div>
+        <div class="resumen-item">
+          <span>Modalidad</span>
+          <strong>{{ datos.modalidad }}</strong>
+        </div>
+        <div class="resumen-item">
+          <span>Condiciones aceptadas</span>
+          <strong class="text-success"><i class="bi bi-check-circle-fill me-1"></i>Sí</strong>
+        </div>
+      </div>
+      <!-- BOTONES -->
+      <div class="modal-footer border-0 pt-0">
+        <button type="button" class="btn btn-light"(click)="cerrarModal()">Volver</button>
+        <button type="button" class="btn btn-primary" (click)="confirmarInscripcion()"><i class="bi bi-check-lg me-2"></i>Confirmar inscripción</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- FONDO OSCURO DEL MODAL -->
+<div class="modal-backdrop fade show" *ngIf="mostrarModal"></div>

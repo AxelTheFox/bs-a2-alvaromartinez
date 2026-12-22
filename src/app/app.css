@@ -1,0 +1,46 @@
+header h1 {
+    color: #263248;
+    letter-spacing: -1px;
+}
+
+header p {
+    font-size: 1.05rem;
+}
+
+.modal {
+    overflow-y: auto;
+}
+
+.modal-content {
+    overflow: hidden;
+}
+
+.resumen-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.resumen-item:last-child {
+    border-bottom: none;
+}
+
+.resumen-item span {
+    color: #718096;
+    font-size: 0.9rem;
+}
+
+.resumen-item strong {
+    text-align: right;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 576px) {
+    main.container { padding-top: 25px !important; }
+    .modal-dialog { margin: 12px; }
+    .resumen-item { gap: 8px; }
+}

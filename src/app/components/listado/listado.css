@@ -1,0 +1,38 @@
+:host {
+    display: block;
+}
+
+.card {
+    overflow: hidden;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.table th {
+    font-size: 0.85rem;
+    color: #475467;
+    white-space: nowrap;
+}
+
+.table td {
+    font-size: 0.9rem;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.badge {
+    font-weight: 500;
+    padding: 7px 10px;
+}
+
+.btn-outline-danger {
+    border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+    .card-body { padding: 18px !important; }
+}
