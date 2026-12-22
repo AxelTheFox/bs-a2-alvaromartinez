@@ -1,0 +1,40 @@
+/* ESTILOS GLOBALES */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    margin: 0;
+    background-color: #f4f7fc;
+    color: #263248;
+}
+
+:root {
+    --color-primary: #315efb;
+    --color-primary-dark: #244bd1;
+    --color-background: #f4f7fc;
+    --color-text: #263248;
+    --color-muted: #718096;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+}
+
+.form-control, .form-select {
+    border-radius: 9px;
+    padding: 11px 14px;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 0.2rem rgba(49, 94, 251, 0.15);
+}
