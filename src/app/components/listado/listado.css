@@ -36,3 +36,18 @@
 @media (max-width: 768px) {
     .card-body { padding: 18px !important; }
 }
+
+.inscripcion-movil {
+    background-color: #fff;
+    border-color: #e9edf3 !important;
+}
+
+.inscripcion-movil .correo-movil {
+    overflow-wrap: anywhere;
+    font-size: 0.9rem;
+}
+
+.inscripcion-movil .badge {
+    white-space: normal;
+    text-align: left;
+}
