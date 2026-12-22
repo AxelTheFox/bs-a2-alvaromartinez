@@ -1,59 +1,47 @@
-# BsA2Alvaromartinez
+# Inscripción a Cursos
+Aplicación web de inscripción a cursos desarrollada con **Angular y Bootstrap 5**.
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
+## Características
+- Formulario de inscripción con datos personales.
+- Validación de nombre, apellidos, DNI, correo electrónico y teléfono.
+- Comprobación de edad mínima de 17 años.
+- Selección de curso y modalidad (presencial u online).
+- Aceptación obligatoria de las condiciones.
+- Confirmación de la inscripción mediante una ventana modal.
+- Listado de inscripciones realizadas.
+- Posibilidad de eliminar inscripciones.
+- Diseño responsive para móviles, tablets y ordenadores.
 
-## Development server
+## Tecnologías
+- Angular
+- TypeScript
+- Bootstrap 5
+- Bootstrap Icons
+- HTML5
+- CSS3
 
-To start a local development server, run:
+## Instalación y ejecución
+Clonar el repositorio:
 
+```bash
+git clone https://github.com/AxelTheFox/bs-a2-alvaromartinez.git
+cd bs-a2-alvaromartinez
+```
+
+Instalar dependencias:
+```bash
+npm install
+```
+
+Iniciar el proyecto:
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Estructura de componentes
+- **app.ts:** componente principal; gestiona las inscripciones y la ventana de confirmación.
+- **formulario.ts:** contiene el formulario y sus validaciones.
+- **listado.ts:** muestra las inscripciones y permite eliminarlas.
+- **inscripcion.model.ts:** define la estructura de los datos de una inscripción.
+- **inscripcion.service.ts:** gestiona las inscripciones.
+- **styles.css:** contiene los estilos globales de la aplicación.
