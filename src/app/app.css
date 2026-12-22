@@ -44,3 +44,60 @@ header p {
     .modal-dialog { margin: 12px; }
     .resumen-item { gap: 8px; }
 }
+
+/* MEJORAS VISUALES GENERALES */
+
+.card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* BOTONES */
+
+.btn {
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.25);
+}
+
+/* CAMPOS DEL FORMULARIO */
+
+.form-control:focus,
+.form-select:focus { border-color: #86b7fe; box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15); }
+
+/* TABLAS */
+
+.table th {
+    font-size: 0.85rem;
+    color: #526174;
+    white-space: nowrap;
+}
+
+.table td {
+    font-size: 0.9rem;
+}
+
+/* TARJETAS MÓVILES */
+
+.inscripcion-movil {
+    transition: box-shadow 0.2s ease;
+}
+
+.inscripcion-movil:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* RESPETAR MOVIMIENTO REDUCIDO */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
